@@ -1,0 +1,20 @@
+Library: D:\UnityProjs\granny-in-baldi\Temp\BurstOutput\StaticLibraries\lib_burst_generated
+--platform=iOS
+--minimum-os-version=12.0
+--backend=burst-llvm-19
+--target=ARMV8A_AARCH64
+--global-safety-checks-setting=Off
+--meta-data-generation=False
+--dump=Function
+--float-precision=Standard
+--target-framework=NetFramework
+--generate-link-xml=Temp\burst.link.xml
+--temp-folder=D:\UnityProjs\granny-in-baldi\Temp\Burst
+--generate-static-linkage-methods
+--force-disable-frame-info-registration
+--key-folder=C:/Program Files/Unity/Hub/Editor/2022.3.62f2/Editor/Data/PlaybackEngines/iOSSupport
+--decode-folder=D:\UnityProjs\granny-in-baldi\Library\Burst
+--output=D:\UnityProjs\granny-in-baldi\Temp\BurstOutput\StaticLibraries\lib_burst_generated
+--pdb-search-paths=Temp/ManagedSymbols/
+
+

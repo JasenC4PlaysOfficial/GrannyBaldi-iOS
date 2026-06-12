@@ -1,0 +1,42 @@
+name: Build Unsigned IPA
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Build Xcode Project
+        run: |
+          xcodebuild -project Unity-iPhone.xcodeproj \
+            -scheme Unity-iPhone \
+            -configuration Release \
+            -sdk iphoneos \
+            CONFIGURATION_BUILD_DIR=build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            PROVISIONING_PROFILE_SPECIFIER="" \
+            clean build
+
+      - name: Package into IPA
+        run: |
+          mkdir Payload
+          # Automatically find the .app folder wherever Xcode put it and whatever it's named
+          APP_PATH=$(find build -name "*.app" -type d | head -n 1)
+          echo "Found compiled app folder at: $APP_PATH"
+          cp -r "$APP_PATH" Payload/
+          zip -r Game.ipa Payload
+
+      - name: Upload IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: iOS-Unsigned-IPA
+          path: Game.ipa
