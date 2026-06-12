@@ -305,6 +305,8 @@ extern void MobileControlsBridge_ConsumeLookDelta_mAEAF9E093BB8A472576EAF062DC40
 extern void MobileControlsBridge_ConsumeLookDeltaX_m7D94FA435DBC1FEFDFB98240B4F8D1BCC580E1C4 (void);
 extern void MobileControlsBridge_ConsumeLookDeltaY_m9EF0416525DFDD6A57B11F395039A3E940CF5EC8 (void);
 extern void MobileControlsBridge_SetMoveInput_m0D7F21FE13F58211F6064B75B45395C316D32549 (void);
+extern void MobileControlsBridge_RegisterJoystickPointer_mC431D715ADE9C47656A550ED21FE6A77F80A6B21 (void);
+extern void MobileControlsBridge_ReleaseJoystickPointer_mDEBA6B2942D2653B7C7A05A18A0D4C20FAD222C9 (void);
 extern void MobileControlsBridge_AddLookDelta_m1CB352A38C667C12A4E97AF0AB4C721412F2EB24 (void);
 extern void MobileControlsBridge_AddUiLookDelta_m9FCFC3FD622696259B5F4C8CE2C1D237A08458BF (void);
 extern void MobileControlsBridge_SetLookBehind_m8486244C9B9CD6149332F2768D8665E5633EA396 (void);
@@ -330,8 +332,11 @@ extern void MobileControlsBridge_AttachTextToMobilePanel_m842B060AC59E0D102520B0
 extern void MobileControlsBridge_PollDirectLookInput_mCA5EFD0647A0B032F7C255AC6F870150B18AB6C0 (void);
 extern void MobileControlsBridge_GetTouchLookScale_m1BB180D3D9B512C63DD3EDFED451C416BC47179C (void);
 extern void MobileControlsBridge_PollTouchLookInput_mE4CC02892A84FF90077C78668B7982BA86BC801A (void);
+extern void MobileControlsBridge_IsJoystickPointer_m7FB24EDD04DA82D39E18FFC5EB8DF3203C185760 (void);
+extern void MobileControlsBridge_IsReservedMovementTouchArea_m239856899F14E719AAF3ED7A31DBD39A2C678B12 (void);
 extern void MobileControlsBridge_PollMouseLookFallback_m4823846F3702A4C5BC951D49CC0F1B8E07AACF24 (void);
 extern void MobileControlsBridge_IsScreenPointOverMobileControl_m86CCE9EFB54399FCB82BE2BCC3153C1E4A76AFF6 (void);
+extern void MobileControlsBridge_IsScreenPointOverAnyUiButton_m5CED26EF6A7981CC5D6423DA64D44E2E454D9B13 (void);
 extern void MobileControlsBridge_ContainsScreenPoint_m5E170CB36F8F51780EAA653BF0A24570578A8C5E (void);
 extern void MobileControlsBridge_ResetDirectLookInput_m60857141EC1DC085D61BF46152F4D716F8353AA4 (void);
 extern void MobileControlsBridge_CreateSimpleButton_m1081C8B56BEDF34C51F1774A0A460115A2BE9788 (void);
@@ -1236,7 +1241,7 @@ extern void DpCanvasScaler_HandleWorldCanvas_m397C91ABDFAFDBC0C2C7C5294C6DAF4A16
 extern void DpCanvasScaler_HandleConstantPhysicalSize_m8EBBC850B60A26E6B89E1C248048A2B9D5574A08 (void);
 extern void DpCanvasScaler_SetScaleFactor_m98BF7F19E88318A207E1919FD6D0532E276C364B (void);
 extern void DpCanvasScaler_SetReferencePixelsPerUnit_mA9F555A03CFA402B190144BDCF85C4B94EDDC385 (void);
-static Il2CppMethodPointer s_methodPointers[1247] = 
+static Il2CppMethodPointer s_methodPointers[1252] = 
 {
 	ItemImageScript_Update_mB54AC97E7D29CCEFE77C042199C457DB63D2FF7A,
 	ItemImageScript__ctor_mF4D9B23925CED711369998B1209A195AF4613028,
@@ -1547,6 +1552,8 @@ static Il2CppMethodPointer s_methodPointers[1247] =
 	MobileControlsBridge_ConsumeLookDeltaX_m7D94FA435DBC1FEFDFB98240B4F8D1BCC580E1C4,
 	MobileControlsBridge_ConsumeLookDeltaY_m9EF0416525DFDD6A57B11F395039A3E940CF5EC8,
 	MobileControlsBridge_SetMoveInput_m0D7F21FE13F58211F6064B75B45395C316D32549,
+	MobileControlsBridge_RegisterJoystickPointer_mC431D715ADE9C47656A550ED21FE6A77F80A6B21,
+	MobileControlsBridge_ReleaseJoystickPointer_mDEBA6B2942D2653B7C7A05A18A0D4C20FAD222C9,
 	MobileControlsBridge_AddLookDelta_m1CB352A38C667C12A4E97AF0AB4C721412F2EB24,
 	MobileControlsBridge_AddUiLookDelta_m9FCFC3FD622696259B5F4C8CE2C1D237A08458BF,
 	MobileControlsBridge_SetLookBehind_m8486244C9B9CD6149332F2768D8665E5633EA396,
@@ -1572,8 +1579,11 @@ static Il2CppMethodPointer s_methodPointers[1247] =
 	MobileControlsBridge_PollDirectLookInput_mCA5EFD0647A0B032F7C255AC6F870150B18AB6C0,
 	MobileControlsBridge_GetTouchLookScale_m1BB180D3D9B512C63DD3EDFED451C416BC47179C,
 	MobileControlsBridge_PollTouchLookInput_mE4CC02892A84FF90077C78668B7982BA86BC801A,
+	MobileControlsBridge_IsJoystickPointer_m7FB24EDD04DA82D39E18FFC5EB8DF3203C185760,
+	MobileControlsBridge_IsReservedMovementTouchArea_m239856899F14E719AAF3ED7A31DBD39A2C678B12,
 	MobileControlsBridge_PollMouseLookFallback_m4823846F3702A4C5BC951D49CC0F1B8E07AACF24,
 	MobileControlsBridge_IsScreenPointOverMobileControl_m86CCE9EFB54399FCB82BE2BCC3153C1E4A76AFF6,
+	MobileControlsBridge_IsScreenPointOverAnyUiButton_m5CED26EF6A7981CC5D6423DA64D44E2E454D9B13,
 	MobileControlsBridge_ContainsScreenPoint_m5E170CB36F8F51780EAA653BF0A24570578A8C5E,
 	MobileControlsBridge_ResetDirectLookInput_m60857141EC1DC085D61BF46152F4D716F8353AA4,
 	MobileControlsBridge_CreateSimpleButton_m1081C8B56BEDF34C51F1774A0A460115A2BE9788,
@@ -2509,27 +2519,27 @@ extern void TransformState_Restore_mF2EC992920D6680F86CE8BD28CB8E73E93DD9671_Adj
 static Il2CppTokenAdjustorThunkPair s_adjustorThunks[20] = 
 {
 	{ 0x06000074, AudioFadeState__ctor_mBA75BFFEB1648DB0672170066226FF8A7781B15C_AdjustorThunk },
-	{ 0x0600019A, InputBinding__ctor_m626C6BD9F1FFE9C7AEA26933FFC544815F1E18EE_AdjustorThunk },
-	{ 0x06000236, TransformState__ctor_m2879ADBC70828BD96CC8A6984D9D702870847F25_AdjustorThunk },
-	{ 0x06000237, TransformState_Restore_mDB4F84F0C03768E4FD1C713A99BB4C69040A67E4_AdjustorThunk },
-	{ 0x06000238, RigidbodyState__ctor_mACA3C8D8BDD5F079DA5A393C9E0924DF627B3CF4_AdjustorThunk },
-	{ 0x06000239, RigidbodyState_Restore_mCBBA9032CEEB1BAC45A900FDFA84579DAEA00D7B_AdjustorThunk },
-	{ 0x0600023A, BehaviourState__ctor_m17D35E60CA122CE66E674CD6AE978B708E2DCFC6_AdjustorThunk },
-	{ 0x0600023B, BehaviourState_Restore_mF406271A17A666604DBD7B981686A64758D2BFE1_AdjustorThunk },
-	{ 0x0600023C, AgentState__ctor_mB8A3BD8F373463A223AD029838133AEFCE42EB68_AdjustorThunk },
-	{ 0x0600023D, AgentState_Restore_m15F25B1A0805FDC1955659E585603DE8E6E31B24_AdjustorThunk },
-	{ 0x0600023E, ColliderState__ctor_mBD65697C6960824838D55468E4C076C8BF243737_AdjustorThunk },
-	{ 0x0600023F, ColliderState_Restore_mBCC8C54914B3F403875FBF2C2A236B5613131F34_AdjustorThunk },
-	{ 0x06000240, AudioState__ctor_m5C4B0C2A76101AB47A5DA61CC80726BEA69559F0_AdjustorThunk },
-	{ 0x06000241, AudioState_Restore_mB592CE515DDA66699DD7419DD9FC0356025F2B8D_AdjustorThunk },
-	{ 0x06000242, AnimatorState__ctor_m5810738C558AA539D3B5A7A3FA3759A158AF9371_AdjustorThunk },
-	{ 0x06000243, AnimatorState_Restore_m681D1450228CF04BC68108D29A11ADD3A56C4D13_AdjustorThunk },
-	{ 0x06000244, SpriteState__ctor_mFAA948DC5AA8D989E621D889B36B28B255D1D343_AdjustorThunk },
-	{ 0x06000245, SpriteState_Restore_m5EB389B0567AD2A15BE13891D5B22121F53B81FB_AdjustorThunk },
-	{ 0x060002B8, TransformState__ctor_mF94A4CA82D3ACCE07A00A572A052B04F4A8469A4_AdjustorThunk },
-	{ 0x060002B9, TransformState_Restore_mF2EC992920D6680F86CE8BD28CB8E73E93DD9671_AdjustorThunk },
+	{ 0x0600019F, InputBinding__ctor_m626C6BD9F1FFE9C7AEA26933FFC544815F1E18EE_AdjustorThunk },
+	{ 0x0600023B, TransformState__ctor_m2879ADBC70828BD96CC8A6984D9D702870847F25_AdjustorThunk },
+	{ 0x0600023C, TransformState_Restore_mDB4F84F0C03768E4FD1C713A99BB4C69040A67E4_AdjustorThunk },
+	{ 0x0600023D, RigidbodyState__ctor_mACA3C8D8BDD5F079DA5A393C9E0924DF627B3CF4_AdjustorThunk },
+	{ 0x0600023E, RigidbodyState_Restore_mCBBA9032CEEB1BAC45A900FDFA84579DAEA00D7B_AdjustorThunk },
+	{ 0x0600023F, BehaviourState__ctor_m17D35E60CA122CE66E674CD6AE978B708E2DCFC6_AdjustorThunk },
+	{ 0x06000240, BehaviourState_Restore_mF406271A17A666604DBD7B981686A64758D2BFE1_AdjustorThunk },
+	{ 0x06000241, AgentState__ctor_mB8A3BD8F373463A223AD029838133AEFCE42EB68_AdjustorThunk },
+	{ 0x06000242, AgentState_Restore_m15F25B1A0805FDC1955659E585603DE8E6E31B24_AdjustorThunk },
+	{ 0x06000243, ColliderState__ctor_mBD65697C6960824838D55468E4C076C8BF243737_AdjustorThunk },
+	{ 0x06000244, ColliderState_Restore_mBCC8C54914B3F403875FBF2C2A236B5613131F34_AdjustorThunk },
+	{ 0x06000245, AudioState__ctor_m5C4B0C2A76101AB47A5DA61CC80726BEA69559F0_AdjustorThunk },
+	{ 0x06000246, AudioState_Restore_mB592CE515DDA66699DD7419DD9FC0356025F2B8D_AdjustorThunk },
+	{ 0x06000247, AnimatorState__ctor_m5810738C558AA539D3B5A7A3FA3759A158AF9371_AdjustorThunk },
+	{ 0x06000248, AnimatorState_Restore_m681D1450228CF04BC68108D29A11ADD3A56C4D13_AdjustorThunk },
+	{ 0x06000249, SpriteState__ctor_mFAA948DC5AA8D989E621D889B36B28B255D1D343_AdjustorThunk },
+	{ 0x0600024A, SpriteState_Restore_m5EB389B0567AD2A15BE13891D5B22121F53B81FB_AdjustorThunk },
+	{ 0x060002BD, TransformState__ctor_mF94A4CA82D3ACCE07A00A572A052B04F4A8469A4_AdjustorThunk },
+	{ 0x060002BE, TransformState_Restore_mF2EC992920D6680F86CE8BD28CB8E73E93DD9671_AdjustorThunk },
 };
-static const int32_t s_InvokerIndices[1247] = 
+static const int32_t s_InvokerIndices[1252] = 
 {
 	5928,
 	5928,
@@ -2840,6 +2850,8 @@ static const int32_t s_InvokerIndices[1247] =
 	8652,
 	8652,
 	4897,
+	4768,
+	4768,
 	4897,
 	4897,
 	4705,
@@ -2865,7 +2877,10 @@ static const int32_t s_InvokerIndices[1247] =
 	5928,
 	5850,
 	5928,
+	3390,
+	3534,
 	5928,
+	3534,
 	3534,
 	1699,
 	5928,
@@ -3787,13 +3802,13 @@ static const Il2CppTokenRangePair s_rgctxIndices[13] =
 	{ 0x06000093, { 3, 3 } },
 	{ 0x060000C4, { 6, 3 } },
 	{ 0x0600011B, { 27, 3 } },
-	{ 0x0600015D, { 30, 3 } },
-	{ 0x0600015E, { 33, 2 } },
-	{ 0x06000234, { 35, 3 } },
-	{ 0x060002B6, { 38, 3 } },
-	{ 0x0600036E, { 41, 3 } },
-	{ 0x0600036F, { 44, 2 } },
-	{ 0x06000381, { 46, 3 } },
+	{ 0x06000162, { 30, 3 } },
+	{ 0x06000163, { 33, 2 } },
+	{ 0x06000239, { 35, 3 } },
+	{ 0x060002BB, { 38, 3 } },
+	{ 0x06000373, { 41, 3 } },
+	{ 0x06000374, { 44, 2 } },
+	{ 0x06000386, { 46, 3 } },
 };
 extern const uint32_t g_rgctx_Resources_FindObjectsOfTypeAll_TisT_tE642A52183F5CECC5C3F56F4549D88153AECF1F4_m2F8E9F446BFEEEE98071C1F695F54B3E1CEC932E;
 extern const uint32_t g_rgctx_TU5BU5D_tFE4F8C6F80D2946AA0944019FEF583D5938851C6;
@@ -3900,7 +3915,7 @@ IL2CPP_EXTERN_C const Il2CppCodeGenModule g_AssemblyU2DCSharp_CodeGenModule;
 const Il2CppCodeGenModule g_AssemblyU2DCSharp_CodeGenModule = 
 {
 	"Assembly-CSharp.dll",
-	1247,
+	1252,
 	s_methodPointers,
 	20,
 	s_adjustorThunks,
