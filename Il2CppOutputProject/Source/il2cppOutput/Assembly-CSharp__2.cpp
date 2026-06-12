@@ -3262,8 +3262,8 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Quaternion_tDA59F214EF07D7700B26E40E562F267AF
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CameraScript_EnsureFootstepAudioSource_mEC618C939B4CECDC649C8616A9244803D03E4B06 (CameraScript_t33AE9F59882E201924EADF681468E25A59DFD44D* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Input_GetMouseButtonDown_m8DFC792D15FFF15D311614D5CC6C5D055E5A1DE3 (int32_t ___0_button, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool MobileControlsBridge_GetInteractDown_m576C7F6AC2766A2AEA81F4F55617B3762F319406 (const RuntimeMethod* method) ;
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float Input_GetAxis_m10372E6C5FF591668D2DC5F58C58D213CC598A62 (String_t* ___0_axisName, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool MobileControlsBridge_get_IsMobileInputActive_mE2575E82392E46C82A0B419F523B15433FC2E747 (const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float Input_GetAxis_m10372E6C5FF591668D2DC5F58C58D213CC598A62 (String_t* ___0_axisName, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float MobileControlsBridge_ConsumeLookDeltaY_m9EF0416525DFDD6A57B11F395039A3E940CF5EC8 (const RuntimeMethod* method) ;
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Mathf_Clamp_mEB9AEA827D27D20FCC787F7375156AF46BB12BBF_inline (float ___0_value, float ___1_min, float ___2_max, const RuntimeMethod* method) ;
 inline InputManager_t29A2200021AE0E0EB6F34CB1B9DF031B3AE02677* Singleton_1_get_Instance_mCB55E3DB3547BCD3A3F536C700CA01E484224264 (const RuntimeMethod* method)
@@ -7345,12 +7345,16 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CameraScript_Update_mDAE6380A029D3E301E4
 	}
 	float V_0 = 0.0f;
 	float V_1 = 0.0f;
-	CameraScript_t33AE9F59882E201924EADF681468E25A59DFD44D* G_B19_0 = NULL;
-	CameraScript_t33AE9F59882E201924EADF681468E25A59DFD44D* G_B17_0 = NULL;
+	bool G_B15_0 = false;
+	bool G_B14_0 = false;
+	float G_B16_0 = 0.0f;
+	bool G_B16_1 = false;
+	CameraScript_t33AE9F59882E201924EADF681468E25A59DFD44D* G_B22_0 = NULL;
 	CameraScript_t33AE9F59882E201924EADF681468E25A59DFD44D* G_B20_0 = NULL;
-	CameraScript_t33AE9F59882E201924EADF681468E25A59DFD44D* G_B18_0 = NULL;
-	int32_t G_B21_0 = 0;
-	CameraScript_t33AE9F59882E201924EADF681468E25A59DFD44D* G_B21_1 = NULL;
+	CameraScript_t33AE9F59882E201924EADF681468E25A59DFD44D* G_B23_0 = NULL;
+	CameraScript_t33AE9F59882E201924EADF681468E25A59DFD44D* G_B21_0 = NULL;
+	int32_t G_B24_0 = 0;
+	CameraScript_t33AE9F59882E201924EADF681468E25A59DFD44D* G_B24_1 = NULL;
 	{
 		PlayerScript_tE076C73DDA6A5F8E4029DF5D763FB2E5C79B3D35* L_0 = __this->___ps;
 		NullCheck(L_0);
@@ -7452,104 +7456,126 @@ IL_00e0:
 		bool L_20 = L_19->___gameOver;
 		if (L_20)
 		{
-			goto IL_0152;
+			goto IL_015c;
 		}
 	}
 	{
 		bool L_21 = __this->___inputLocked;
 		if (L_21)
 		{
-			goto IL_0152;
+			goto IL_015c;
 		}
 	}
 	{
-		float L_22;
-		L_22 = Input_GetAxis_m10372E6C5FF591668D2DC5F58C58D213CC598A62(_stringLiteral16DD21BE77B115D392226EB71A2D3A9FDC29E3F0, NULL);
-		V_0 = L_22;
-		V_1 = (0.0f);
-		bool L_23;
-		L_23 = MobileControlsBridge_get_IsMobileInputActive_mE2575E82392E46C82A0B419F523B15433FC2E747(NULL);
-		if (!L_23)
+		bool L_22;
+		L_22 = MobileControlsBridge_get_IsMobileInputActive_mE2575E82392E46C82A0B419F523B15433FC2E747(NULL);
+		bool L_23 = L_22;
+		if (L_23)
 		{
-			goto IL_0113;
+			G_B15_0 = L_23;
+			goto IL_0109;
 		}
+		G_B14_0 = L_23;
 	}
 	{
 		float L_24;
-		L_24 = MobileControlsBridge_ConsumeLookDeltaY_m9EF0416525DFDD6A57B11F395039A3E940CF5EC8(NULL);
-		V_1 = L_24;
+		L_24 = Input_GetAxis_m10372E6C5FF591668D2DC5F58C58D213CC598A62(_stringLiteral16DD21BE77B115D392226EB71A2D3A9FDC29E3F0, NULL);
+		G_B16_0 = L_24;
+		G_B16_1 = G_B14_0;
+		goto IL_010e;
 	}
 
-IL_0113:
+IL_0109:
 	{
-		float L_25 = __this->___cameraPitch;
-		float L_26 = V_0;
-		PlayerScript_tE076C73DDA6A5F8E4029DF5D763FB2E5C79B3D35* L_27 = __this->___ps;
-		NullCheck(L_27);
-		float L_28 = L_27->___mouseSensitivity;
-		float L_29 = V_1;
-		float L_30;
-		L_30 = Time_get_timeScale_m1F45A413D4EEA08B1E0988022512C137F6C1E616(NULL);
-		__this->___cameraPitch = ((float)il2cpp_codegen_subtract(L_25, ((float)il2cpp_codegen_multiply(((float)il2cpp_codegen_add(((float)il2cpp_codegen_multiply(L_26, L_28)), L_29)), L_30))));
-		float L_31 = __this->___cameraPitch;
-		float L_32 = __this->___minPitch;
-		float L_33 = __this->___maxPitch;
-		float L_34;
-		L_34 = Mathf_Clamp_mEB9AEA827D27D20FCC787F7375156AF46BB12BBF_inline(L_31, L_32, L_33, NULL);
-		__this->___cameraPitch = L_34;
+		G_B16_0 = (0.0f);
+		G_B16_1 = G_B15_0;
 	}
 
-IL_0152:
+IL_010e:
 	{
-		bool L_35 = __this->___inputLocked;
-		if (L_35)
+		V_0 = G_B16_0;
+		V_1 = (0.0f);
+		if (!G_B16_1)
 		{
-			G_B19_0 = __this;
-			goto IL_0170;
+			goto IL_011d;
 		}
-		G_B17_0 = __this;
 	}
 	{
-		InputManager_t29A2200021AE0E0EB6F34CB1B9DF031B3AE02677* L_36;
-		L_36 = Singleton_1_get_Instance_mCB55E3DB3547BCD3A3F536C700CA01E484224264(Singleton_1_get_Instance_mCB55E3DB3547BCD3A3F536C700CA01E484224264_RuntimeMethod_var);
-		NullCheck(L_36);
-		bool L_37;
-		L_37 = InputManager_GetActionKey_mCC0638068579C949E8275222BE934DBEF29DF7FF(L_36, ((int32_t)10), NULL);
-		if (L_37)
+		float L_25;
+		L_25 = MobileControlsBridge_ConsumeLookDeltaY_m9EF0416525DFDD6A57B11F395039A3E940CF5EC8(NULL);
+		V_1 = L_25;
+	}
+
+IL_011d:
+	{
+		float L_26 = __this->___cameraPitch;
+		float L_27 = V_0;
+		PlayerScript_tE076C73DDA6A5F8E4029DF5D763FB2E5C79B3D35* L_28 = __this->___ps;
+		NullCheck(L_28);
+		float L_29 = L_28->___mouseSensitivity;
+		float L_30 = V_1;
+		float L_31;
+		L_31 = Time_get_timeScale_m1F45A413D4EEA08B1E0988022512C137F6C1E616(NULL);
+		__this->___cameraPitch = ((float)il2cpp_codegen_subtract(L_26, ((float)il2cpp_codegen_multiply(((float)il2cpp_codegen_add(((float)il2cpp_codegen_multiply(L_27, L_29)), L_30)), L_31))));
+		float L_32 = __this->___cameraPitch;
+		float L_33 = __this->___minPitch;
+		float L_34 = __this->___maxPitch;
+		float L_35;
+		L_35 = Mathf_Clamp_mEB9AEA827D27D20FCC787F7375156AF46BB12BBF_inline(L_32, L_33, L_34, NULL);
+		__this->___cameraPitch = L_35;
+	}
+
+IL_015c:
+	{
+		bool L_36 = __this->___inputLocked;
+		if (L_36)
 		{
-			G_B20_0 = G_B17_0;
-			goto IL_0173;
+			G_B22_0 = __this;
+			goto IL_017a;
 		}
-		G_B18_0 = G_B17_0;
+		G_B20_0 = __this;
 	}
 	{
+		InputManager_t29A2200021AE0E0EB6F34CB1B9DF031B3AE02677* L_37;
+		L_37 = Singleton_1_get_Instance_mCB55E3DB3547BCD3A3F536C700CA01E484224264(Singleton_1_get_Instance_mCB55E3DB3547BCD3A3F536C700CA01E484224264_RuntimeMethod_var);
+		NullCheck(L_37);
 		bool L_38;
-		L_38 = MobileControlsBridge_GetLookBehindActive_m2E4151AA9F1C2269DAC62A789875BF8D7FF62569(NULL);
+		L_38 = InputManager_GetActionKey_mCC0638068579C949E8275222BE934DBEF29DF7FF(L_37, ((int32_t)10), NULL);
 		if (L_38)
 		{
-			G_B20_0 = G_B18_0;
-			goto IL_0173;
+			G_B23_0 = G_B20_0;
+			goto IL_017d;
 		}
-		G_B19_0 = G_B18_0;
+		G_B21_0 = G_B20_0;
+	}
+	{
+		bool L_39;
+		L_39 = MobileControlsBridge_GetLookBehindActive_m2E4151AA9F1C2269DAC62A789875BF8D7FF62569(NULL);
+		if (L_39)
+		{
+			G_B23_0 = G_B21_0;
+			goto IL_017d;
+		}
+		G_B22_0 = G_B21_0;
 	}
 
-IL_0170:
+IL_017a:
 	{
-		G_B21_0 = 0;
-		G_B21_1 = G_B19_0;
-		goto IL_0178;
+		G_B24_0 = 0;
+		G_B24_1 = G_B22_0;
+		goto IL_0182;
 	}
 
-IL_0173:
+IL_017d:
 	{
-		G_B21_0 = ((int32_t)180);
-		G_B21_1 = G_B20_0;
+		G_B24_0 = ((int32_t)180);
+		G_B24_1 = G_B23_0;
 	}
 
-IL_0178:
+IL_0182:
 	{
-		NullCheck(G_B21_1);
-		G_B21_1->___lookBehind = G_B21_0;
+		NullCheck(G_B24_1);
+		G_B24_1->___lookBehind = G_B24_0;
 		return;
 	}
 }
@@ -19048,6 +19074,10 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayerScript_MouseMove_mEB71DED45FF3CA81
 	}
 	float V_0 = 0.0f;
 	float V_1 = 0.0f;
+	bool G_B2_0 = false;
+	bool G_B1_0 = false;
+	float G_B3_0 = 0.0f;
+	bool G_B3_1 = false;
 	{
 		Quaternion_tDA59F214EF07D7700B26E40E562F267AF7306974* L_0 = (Quaternion_tDA59F214EF07D7700B26E40E562F267AF7306974*)(&__this->___playerRotation);
 		Quaternion_tDA59F214EF07D7700B26E40E562F267AF7306974* L_1 = (Quaternion_tDA59F214EF07D7700B26E40E562F267AF7306974*)(&__this->___playerRotation);
@@ -19063,51 +19093,73 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayerScript_MouseMove_mEB71DED45FF3CA81
 		memset((&L_8), 0, sizeof(L_8));
 		Vector3__ctor_m376936E6B999EF1ECBE57D990A386303E2283DE0_inline((&L_8), L_3, L_6, L_7, NULL);
 		Quaternion_set_eulerAngles_m441C342F21FEFCED9BABED01FA516C97EA424D6E_inline(L_0, L_8, NULL);
-		float L_9;
-		L_9 = Input_GetAxis_m10372E6C5FF591668D2DC5F58C58D213CC598A62(_stringLiteral88BEE283254D7094E258B3A88730F4CC4F1E4AC7, NULL);
-		V_0 = L_9;
-		V_1 = (0.0f);
-		bool L_10;
-		L_10 = MobileControlsBridge_get_IsMobileInputActive_mE2575E82392E46C82A0B419F523B15433FC2E747(NULL);
-		if (!L_10)
+		bool L_9;
+		L_9 = MobileControlsBridge_get_IsMobileInputActive_mE2575E82392E46C82A0B419F523B15433FC2E747(NULL);
+		bool L_10 = L_9;
+		if (L_10)
 		{
-			goto IL_0054;
+			G_B2_0 = L_10;
+			goto IL_004a;
 		}
+		G_B1_0 = L_10;
 	}
 	{
 		float L_11;
-		L_11 = MobileControlsBridge_ConsumeLookDeltaX_m7D94FA435DBC1FEFDFB98240B4F8D1BCC580E1C4(NULL);
-		V_1 = L_11;
+		L_11 = Input_GetAxis_m10372E6C5FF591668D2DC5F58C58D213CC598A62(_stringLiteral88BEE283254D7094E258B3A88730F4CC4F1E4AC7, NULL);
+		G_B3_0 = L_11;
+		G_B3_1 = G_B1_0;
+		goto IL_004f;
 	}
 
-IL_0054:
+IL_004a:
 	{
-		Quaternion_tDA59F214EF07D7700B26E40E562F267AF7306974* L_12 = (Quaternion_tDA59F214EF07D7700B26E40E562F267AF7306974*)(&__this->___playerRotation);
+		G_B3_0 = (0.0f);
+		G_B3_1 = G_B2_0;
+	}
+
+IL_004f:
+	{
+		V_0 = G_B3_0;
+		V_1 = (0.0f);
+		if (!G_B3_1)
+		{
+			goto IL_005e;
+		}
+	}
+	{
+		float L_12;
+		L_12 = MobileControlsBridge_ConsumeLookDeltaX_m7D94FA435DBC1FEFDFB98240B4F8D1BCC580E1C4(NULL);
+		V_1 = L_12;
+	}
+
+IL_005e:
+	{
 		Quaternion_tDA59F214EF07D7700B26E40E562F267AF7306974* L_13 = (Quaternion_tDA59F214EF07D7700B26E40E562F267AF7306974*)(&__this->___playerRotation);
-		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_14;
-		L_14 = Quaternion_get_eulerAngles_m2DB5158B5C3A71FD60FC8A6EE43D3AAA1CFED122_inline(L_13, NULL);
+		Quaternion_tDA59F214EF07D7700B26E40E562F267AF7306974* L_14 = (Quaternion_tDA59F214EF07D7700B26E40E562F267AF7306974*)(&__this->___playerRotation);
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_15;
-		L_15 = Vector3_get_up_m128AF3FDC820BF59D5DE86D973E7DE3F20C3AEBA_inline(NULL);
-		float L_16 = V_0;
-		float L_17 = __this->___mouseSensitivity;
-		float L_18 = V_1;
-		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_19;
-		L_19 = Vector3_op_Multiply_m87BA7C578F96C8E49BB07088DAAC4649F83B0353_inline(L_15, ((float)il2cpp_codegen_add(((float)il2cpp_codegen_multiply(L_16, L_17)), L_18)), NULL);
-		float L_20;
-		L_20 = Time_get_timeScale_m1F45A413D4EEA08B1E0988022512C137F6C1E616(NULL);
-		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_21;
-		L_21 = Vector3_op_Multiply_m87BA7C578F96C8E49BB07088DAAC4649F83B0353_inline(L_19, L_20, NULL);
-		float L_22 = __this->___flipaturn;
-		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_23;
-		L_23 = Vector3_op_Multiply_m87BA7C578F96C8E49BB07088DAAC4649F83B0353_inline(L_21, L_22, NULL);
+		L_15 = Quaternion_get_eulerAngles_m2DB5158B5C3A71FD60FC8A6EE43D3AAA1CFED122_inline(L_14, NULL);
+		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_16;
+		L_16 = Vector3_get_up_m128AF3FDC820BF59D5DE86D973E7DE3F20C3AEBA_inline(NULL);
+		float L_17 = V_0;
+		float L_18 = __this->___mouseSensitivity;
+		float L_19 = V_1;
+		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_20;
+		L_20 = Vector3_op_Multiply_m87BA7C578F96C8E49BB07088DAAC4649F83B0353_inline(L_16, ((float)il2cpp_codegen_add(((float)il2cpp_codegen_multiply(L_17, L_18)), L_19)), NULL);
+		float L_21;
+		L_21 = Time_get_timeScale_m1F45A413D4EEA08B1E0988022512C137F6C1E616(NULL);
+		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_22;
+		L_22 = Vector3_op_Multiply_m87BA7C578F96C8E49BB07088DAAC4649F83B0353_inline(L_20, L_21, NULL);
+		float L_23 = __this->___flipaturn;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_24;
-		L_24 = Vector3_op_Addition_m78C0EC70CB66E8DCAC225743D82B268DAEE92067_inline(L_14, L_23, NULL);
-		Quaternion_set_eulerAngles_m441C342F21FEFCED9BABED01FA516C97EA424D6E_inline(L_12, L_24, NULL);
-		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_25;
-		L_25 = Component_get_transform_m2919A1D81931E6932C7F06D4C2F0AB8DDA9A5371(__this, NULL);
-		Quaternion_tDA59F214EF07D7700B26E40E562F267AF7306974 L_26 = __this->___playerRotation;
-		NullCheck(L_25);
-		Transform_set_rotation_m61340DE74726CF0F9946743A727C4D444397331D(L_25, L_26, NULL);
+		L_24 = Vector3_op_Multiply_m87BA7C578F96C8E49BB07088DAAC4649F83B0353_inline(L_22, L_23, NULL);
+		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_25;
+		L_25 = Vector3_op_Addition_m78C0EC70CB66E8DCAC225743D82B268DAEE92067_inline(L_15, L_24, NULL);
+		Quaternion_set_eulerAngles_m441C342F21FEFCED9BABED01FA516C97EA424D6E_inline(L_13, L_25, NULL);
+		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_26;
+		L_26 = Component_get_transform_m2919A1D81931E6932C7F06D4C2F0AB8DDA9A5371(__this, NULL);
+		Quaternion_tDA59F214EF07D7700B26E40E562F267AF7306974 L_27 = __this->___playerRotation;
+		NullCheck(L_26);
+		Transform_set_rotation_m61340DE74726CF0F9946743A727C4D444397331D(L_26, L_27, NULL);
 		return;
 	}
 }
